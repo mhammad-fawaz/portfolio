@@ -1,9 +1,10 @@
 const header = document.querySelector("[data-header]");
 const menuToggle = document.querySelector("[data-menu-toggle]");
 const nav = document.querySelector("#primary-nav");
+const isInnerPage = header?.classList.contains("page-header");
 
 const updateHeader = () => {
-  header.classList.toggle("is-scrolled", window.scrollY > 24);
+  header?.classList.toggle("is-scrolled", isInnerPage || window.scrollY > 24);
 };
 
 updateHeader();
